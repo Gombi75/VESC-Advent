@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VESC Adventi kihívás 2026</title>
+<meta name="description" content="24 nap – 1 nap: 2 feladat – Te választasz! A VESC triatlon adventi kihívása.">
+<meta name="theme-color" content="#2E6A9C">
+<link rel="icon" href="vesc_logo.png">
+<meta property="og:title" content="VESC Adventi kihívás 2026">
+<meta property="og:description" content="Minden nap egy új ajándék: száraz VAGY medencés mini edzés. Te választasz!">
+<meta property="og:image" content="vesc_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+@font-face{font-family:Audiowide;src:url(Audiowide-Regular.ttf) format("truetype");font-display:swap}
+:root{--blue:#2E6A9C;--red:#C8323C;--navy:#1F3A5A;--ice:#A9C8E2;--sky:#E8F1F8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sky);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+#wrap{position:relative;flex-shrink:0}
+#stage{position:absolute;top:0;left:0;width:1080px;height:1350px;transform-origin:0 0;overflow:hidden;background:var(--sky)}
+.layer{position:absolute;top:0;left:0;display:block;pointer-events:none}
+.tree{position:absolute;top:340px;left:0;display:block;pointer-events:none}
+.au{font-family:Audiowide,sans-serif;font-weight:400}
+
+/* header */
+.head{position:absolute;top:32px;left:64px;right:64px;display:flex;align-items:center;gap:28px}
+.logo{width:128px;height:128px;border-radius:64px;background:#fff;border:4px solid var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo img{width:108px;height:108px;display:block;object-fit:contain}
+h1{margin:0;display:flex;gap:22px;align-items:baseline;font-size:54px;line-height:1.05;text-transform:uppercase;transform:skewX(-10deg)}
+h1 .a{color:var(--blue);text-shadow:4px 4px 0 var(--red)}
+h1 .b{color:transparent;-webkit-text-stroke:2.5px var(--blue)}
+.sub{margin:8px 0 0;font-size:21px;font-weight:600}
+
+/* task card */
+.card{position:absolute;top:184px;left:64px;width:952px;height:150px;background:var(--blue);border-radius:12px;border-top:6px solid var(--red);padding:12px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.card-date{margin:0;font-size:26px;line-height:1;color:#fff;transform:skewX(-8deg)}
+.tag{margin:0;background:var(--red);color:#fff;padding:5px 12px;border-radius:7px;font-size:16px}
+.tasks{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;flex-grow:1}
+.task{background:#fff;border-radius:9px;padding:8px 16px;display:flex;align-items:center;gap:14px}
+.task svg{flex-shrink:0;display:block}
+.lbl{margin:0;font-size:15px}
+.txt{margin:2px 0 0;font-size:25px;font-weight:700;line-height:1.15}
+.txt.long{font-size:21px}
+.vagy{align-self:center;width:64px;height:64px;border-radius:32px;background:var(--red);border:3px solid #fff;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);color:#fff;font-size:15px}
+.soon{display:none;align-items:center;justify-content:space-between;height:100%;padding:0 10px}
+.soon p{margin:0}
+.card.is-soon .tasks,.card.is-soon .card-top{display:none}
+.card.is-soon .soon{display:flex}
+.card.swap{animation:swap .45s ease}
+@keyframes swap{0%{opacity:.2;transform:translateY(6px)}100%{opacity:1;transform:none}}
+
+/* gifts */
+.gift{position:absolute;padding:0;border:0;background:none;cursor:pointer;perspective:700px;font:inherit}
+.gift:focus-visible{outline:4px solid var(--red);outline-offset:4px;border-radius:8px}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.3,1.4,.5,1)}
+.gift.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 4px 0 rgba(15,34,51,.2);overflow:visible}
+.back{transform:rotateY(180deg);background:#fff;border:4px solid var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px;text-align:center}
+.rv{position:absolute;top:0;bottom:0;left:calc(50% - 7px);width:14px}
+.rh{position:absolute;left:0;right:0;top:calc(50% - 7px);height:14px}
+.bow{position:absolute;left:calc(50% - 16px);top:-12px;width:32px;height:16px;border-radius:8px;border:5px solid}
+.pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:50px;height:40px;padding:0 6px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1}
+.b-n{margin:0;font-size:18px;line-height:1;color:var(--red)}
+.b-t{margin:0;font-size:14px;font-weight:800;line-height:1.1;letter-spacing:-.3px}
+.b-t.p{color:var(--blue)}
+.gift.big .back{gap:1px;padding:2px}
+.gift.today .back{box-shadow:0 0 0 6px rgba(200,50,60,.25),0 0 28px 6px rgba(255,255,255,.9)}
+.gift.today.done .back{animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(200,50,60,.18),0 0 40px 12px rgba(255,255,255,1)}}
+.gift.sel .back{border-color:var(--navy)}
+.gift.shake{animation:shake .5s}
+@keyframes shake{20%,60%{margin-left:-6px}40%,80%{margin-left:6px}}
+
+/* star */
+.star{position:absolute;left:464px;top:336px;width:152px;height:152px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font:inherit}
+.star svg{position:absolute;inset:0;display:block;transition:transform 1.4s cubic-bezier(.3,1.4,.5,1)}
+.star span{position:relative;top:6px;font-size:34px;line-height:1;color:#fff}
+.star.open svg{transform:rotate(360deg) scale(1.08)}
+.star.open{filter:drop-shadow(0 0 18px rgba(255,255,255,.95))}
+
+/* footer */
+.foot{position:absolute;left:0;bottom:0;width:1080px;height:130px;background:var(--blue);border-top:8px solid var(--red);padding:0 64px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.foot p{margin:0}
+.f1{font-size:30px;color:#fff;transform:skewX(-8deg);transform-origin:left}
+.f2{font-size:21px;color:#E3EEF7}
+
+.toast{position:absolute;left:50%;top:1150px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:12px;font-size:22px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){.inner,.star svg{transition:none}.gift.today.done .back{animation:none}}
+#mob{display:none;width:100%;padding:14px 14px 28px}
+#mob .m-date{margin:0 0 10px;font-size:22px;color:var(--blue)}
+#mob .m-row{background:#fff;border-radius:12px;padding:12px 14px;border-left:0;box-shadow:0 2px 0 rgba(15,34,51,.08)}
+#mob .m-lbl{margin:0;font-size:13px}
+#mob .m-txt{margin:3px 0 0;font-size:19px;font-weight:700;line-height:1.25}
+#mob .m-or{margin:8px auto;width:52px;height:52px;border-radius:26px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;transform:rotate(-8deg)}
+#mob .m-hint{margin:12px 0 0;font-size:14px;color:#4A6680;text-align:center}
+@media (max-width:699px){#mob{display:block}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage">
+<svg aria-hidden="true" viewBox="0 0 1080 1350" width="1080" height="1350" class="layer"><g fill="none" stroke-linecap="round"><path d="M 577.3 443.5 L 577.3 459.5 M 570.4 447.5 L 584.2 455.5 M 570.4 455.5 L 584.2 447.5" stroke="#A9C8E2" stroke-width="2.5"></path><path d="M 109.4 499.4 L 109.4 527.4 M 97.3 506.4 L 121.5 520.4 M 97.3 520.4 L 121.5 506.4" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 879.9 152.1 L 879.9 180.1 M 867.8 159.1 L 892.1 173.1 M 867.8 173.1 L 892.1 159.1" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 675.9 699.9 L 675.9 715.9 M 668.9 703.9 L 682.8 711.9 M 668.9 711.9 L 682.8 703.9" stroke="#A9C8E2" stroke-width="2.5"></path><path d="M 1035.3 63.0 L 1035.3 87.0 M 1024.9 69.0 L 1045.7 81.0 M 1024.9 81.0 L 1045.7 69.0" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 142.5 372.0 L 142.5 396.0 M 132.1 378.0 L 152.9 390.0 M 132.1 390.0 L 152.9 378.0" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 127.2 680.0 L 127.2 708.0 M 115.1 687.0 L 139.3 701.0 M 115.1 701.0 L 139.3 687.0" stroke="#A9C8E2" stroke-width="2.5"></path><path d="M 407.3 656.3 L 407.3 676.3 M 398.6 661.3 L 416.0 671.3 M 398.6 671.3 L 416.0 661.3" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 606.9 718.4 L 606.9 782.4 M 579.2 734.4 L 634.7 766.4 M 579.2 766.4 L 634.7 734.4 M 606.9 770.3 L 600.8 762.9 M 606.9 770.3 L 613.1 762.9 M 589.8 760.4 L 593.0 751.3 M 589.8 760.4 L 599.2 762.0 M 589.8 740.5 L 599.2 738.8 M 589.8 740.5 L 593.0 749.5 M 606.9 730.6 L 613.1 737.9 M 606.9 730.6 L 600.8 737.9 M 624.1 740.5 L 620.8 749.5 M 624.1 740.5 L 614.7 738.8 M 624.1 760.4 L 614.7 762.0 M 624.1 760.4 L 620.8 751.3" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 727.6 502.6 L 727.6 546.6 M 708.6 513.6 L 746.7 535.6 M 708.6 535.6 L 746.7 513.6 M 727.6 538.2 L 723.4 533.1 M 727.6 538.2 L 731.9 533.1 M 715.8 531.4 L 718.1 525.2 M 715.8 531.4 L 722.3 532.5 M 715.8 517.7 L 722.3 516.6 M 715.8 517.7 L 718.1 523.9 M 727.6 510.9 L 731.9 516.0 M 727.6 510.9 L 723.4 516.0 M 739.4 517.7 L 737.2 523.9 M 739.4 517.7 L 732.9 516.6 M 739.4 531.4 L 732.9 532.5 M 739.4 531.4 L 737.2 525.2" stroke="#A9C8E2" stroke-width="3.5"></path><path d="M 504.2 1087.7 L 504.2 1131.7 M 485.2 1098.7 L 523.3 1120.7 M 485.2 1120.7 L 523.3 1098.7 M 504.2 1123.3 L 500.0 1118.2 M 504.2 1123.3 L 508.5 1118.2 M 492.4 1116.5 L 494.7 1110.3 M 492.4 1116.5 L 498.9 1117.6 M 492.4 1102.8 L 498.9 1101.7 M 492.4 1102.8 L 494.7 1109.0 M 504.2 1096.0 L 508.5 1101.1 M 504.2 1096.0 L 500.0 1101.1 M 516.0 1102.8 L 513.8 1109.0 M 516.0 1102.8 L 509.5 1101.7 M 516.0 1116.5 L 509.5 1117.6 M 516.0 1116.5 L 513.8 1110.3" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 331.8 943.4 L 331.8 971.4 M 319.6 950.4 L 343.9 964.4 M 319.6 964.4 L 343.9 950.4" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 486.8 728.6 L 486.8 748.6 M 478.1 733.6 L 495.4 743.6 M 478.1 743.6 L 495.4 733.6" stroke="#A9C8E2" stroke-width="2.5"></path><path d="M 714.9 900.2 L 714.9 944.2 M 695.9 911.2 L 734.0 933.2 M 695.9 933.2 L 734.0 911.2 M 714.9 935.8 L 710.7 930.8 M 714.9 935.8 L 719.2 930.8 M 703.1 929.0 L 705.4 922.8 M 703.1 929.0 L 709.6 930.2 M 703.1 915.4 L 709.6 914.2 M 703.1 915.4 L 705.4 921.6 M 714.9 908.6 L 719.2 913.6 M 714.9 908.6 L 710.7 913.6 M 726.8 915.4 L 724.5 921.6 M 726.8 915.4 L 720.3 914.2 M 726.8 929.0 L 720.3 930.2 M 726.8 929.0 L 724.5 922.8" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 373.7 401.2 L 373.7 465.2 M 346.0 417.2 L 401.4 449.2 M 346.0 449.2 L 401.4 417.2 M 373.7 453.1 L 367.6 445.7 M 373.7 453.1 L 379.9 445.7 M 356.5 443.1 L 359.8 434.1 M 356.5 443.1 L 366.0 444.8 M 356.5 423.3 L 366.0 421.6 M 356.5 423.3 L 359.8 432.3 M 373.7 413.4 L 379.9 420.7 M 373.7 413.4 L 367.6 420.7 M 390.9 423.3 L 387.6 432.3 M 390.9 423.3 L 381.5 421.6 M 390.9 443.1 L 381.5 444.8 M 390.9 443.1 L 387.6 434.1" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 623.1 548.3 L 623.1 568.3 M 614.4 553.3 L 631.8 563.3 M 614.4 563.3 L 631.8 553.3" stroke="#A9C8E2" stroke-width="2.5"></path><path d="M 1002.5 569.4 L 1002.5 589.4 M 993.8 574.4 L 1011.1 584.4 M 993.8 584.4 L 1011.1 574.4" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 83.1 815.8 L 83.1 879.8 M 55.4 831.8 L 110.8 863.8 M 55.4 863.8 L 110.8 831.8 M 83.1 867.6 L 76.9 860.2 M 83.1 867.6 L 89.3 860.2 M 65.9 857.7 L 69.2 848.7 M 65.9 857.7 L 75.4 859.3 M 65.9 837.8 L 75.4 836.2 M 65.9 837.8 L 69.2 846.9 M 83.1 827.9 L 89.3 835.3 M 83.1 827.9 L 76.9 835.3 M 100.3 837.8 L 97.0 846.9 M 100.3 837.8 L 90.8 836.2 M 100.3 857.7 L 90.8 859.3 M 100.3 857.7 L 97.0 848.7" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 316.0 453.2 L 316.0 497.2 M 296.9 464.2 L 335.0 486.2 M 296.9 486.2 L 335.0 464.2 M 316.0 488.9 L 311.7 483.8 M 316.0 488.9 L 320.2 483.8 M 304.2 482.1 L 306.4 475.9 M 304.2 482.1 L 310.7 483.2 M 304.2 468.4 L 310.7 467.3 M 304.2 468.4 L 306.4 474.6 M 316.0 461.6 L 320.2 466.6 M 316.0 461.6 L 311.7 466.6 M 327.8 468.4 L 325.5 474.6 M 327.8 468.4 L 321.3 467.3 M 327.8 482.1 L 321.3 483.2 M 327.8 482.1 L 325.5 475.9" stroke="#A9C8E2" stroke-width="3.5"></path><path d="M 43.5 552.8 L 43.5 576.8 M 33.1 558.8 L 53.9 570.8 M 33.1 570.8 L 53.9 558.8" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 246.9 345.2 L 246.9 373.2 M 234.8 352.2 L 259.1 366.2 M 234.8 366.2 L 259.1 352.2" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 433.8 1069.8 L 433.8 1133.8 M 406.1 1085.8 L 461.5 1117.8 M 406.1 1117.8 L 461.5 1085.8 M 433.8 1121.7 L 427.6 1114.3 M 433.8 1121.7 L 440.0 1114.3 M 416.6 1111.8 L 419.9 1102.7 M 416.6 1111.8 L 426.1 1113.4 M 416.6 1091.9 L 426.1 1090.3 M 416.6 1091.9 L 419.9 1100.9 M 433.8 1082.0 L 440.0 1089.4 M 433.8 1082.0 L 427.6 1089.4 M 451.0 1091.9 L 447.7 1100.9 M 451.0 1091.9 L 441.5 1090.3 M 451.0 1111.8 L 441.5 1113.4 M 451.0 1111.8 L 447.7 1102.7" stroke="#A9C8E2" stroke-width="3.5"></path><path d="M 591.4 1036.4 L 591.4 1088.4 M 568.9 1049.4 L 613.9 1075.4 M 568.9 1075.4 L 613.9 1049.4 M 591.4 1078.5 L 586.4 1072.5 M 591.4 1078.5 L 596.4 1072.5 M 577.5 1070.5 L 580.1 1063.1 M 577.5 1070.5 L 585.1 1071.8 M 577.5 1054.3 L 585.1 1053.0 M 577.5 1054.3 L 580.1 1061.7 M 591.4 1046.3 L 596.4 1052.2 M 591.4 1046.3 L 586.4 1052.2 M 605.4 1054.3 L 602.7 1061.7 M 605.4 1054.3 L 597.7 1053.0 M 605.4 1070.5 L 597.7 1071.8 M 605.4 1070.5 L 602.7 1063.1" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 918.5 322.5 L 918.5 374.5 M 896.0 335.5 L 941.1 361.5 M 896.0 361.5 L 941.1 335.5 M 918.5 364.7 L 913.5 358.7 M 918.5 364.7 L 923.6 358.7 M 904.6 356.6 L 907.3 349.3 M 904.6 356.6 L 912.3 358.0 M 904.6 340.5 L 912.3 339.1 M 904.6 340.5 L 907.3 347.8 M 918.5 332.4 L 923.6 338.4 M 918.5 332.4 L 913.5 338.4 M 932.5 340.5 L 929.8 347.8 M 932.5 340.5 L 924.8 339.1 M 932.5 356.6 L 924.8 358.0 M 932.5 356.6 L 929.8 349.3" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 1045.9 799.6 L 1045.9 851.6 M 1023.4 812.6 L 1068.4 838.6 M 1023.4 838.6 L 1068.4 812.6 M 1045.9 841.7 L 1040.9 835.8 M 1045.9 841.7 L 1050.9 835.8 M 1032.0 833.7 L 1034.6 826.3 M 1032.0 833.7 L 1039.6 835.0 M 1032.0 817.6 L 1039.6 816.2 M 1032.0 817.6 L 1034.6 824.9 M 1045.9 809.5 L 1050.9 815.5 M 1045.9 809.5 L 1040.9 815.5 M 1059.9 817.6 L 1057.2 824.9 M 1059.9 817.6 L 1052.2 816.2 M 1059.9 833.7 L 1052.2 835.0 M 1059.9 833.7 L 1057.2 826.3" stroke="#A9C8E2" stroke-width="3.5"></path><path d="M 262.7 580.3 L 262.7 604.3 M 252.3 586.3 L 273.1 598.3 M 252.3 598.3 L 273.1 586.3" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 455.7 433.7 L 455.7 477.7 M 436.7 444.7 L 474.8 466.7 M 436.7 466.7 L 474.8 444.7 M 455.7 469.4 L 451.5 464.3 M 455.7 469.4 L 459.9 464.3 M 443.9 462.5 L 446.1 456.3 M 443.9 462.5 L 450.4 463.7 M 443.9 448.9 L 450.4 447.8 M 443.9 448.9 L 446.1 455.1 M 455.7 442.1 L 459.9 447.1 M 455.7 442.1 L 451.5 447.1 M 467.5 448.9 L 465.3 455.1 M 467.5 448.9 L 461.0 447.8 M 467.5 462.5 L 461.0 463.7 M 467.5 462.5 L 465.3 456.3" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 955.5 914.4 L 955.5 966.4 M 933.0 927.4 L 978.0 953.4 M 933.0 953.4 L 978.0 927.4 M 955.5 956.5 L 950.5 950.5 M 955.5 956.5 L 960.5 950.5 M 941.6 948.4 L 944.2 941.1 M 941.6 948.4 L 949.2 949.8 M 941.6 932.3 L 949.2 930.9 M 941.6 932.3 L 944.2 939.6 M 955.5 924.2 L 960.5 930.2 M 955.5 924.2 L 950.5 930.2 M 969.5 932.3 L 966.8 939.6 M 969.5 932.3 L 961.8 930.9 M 969.5 948.4 L 961.8 949.8 M 969.5 948.4 L 966.8 941.1" stroke="#A9C8E2" stroke-width="3.5"></path><path d="M 218.2 1149.9 L 218.2 1213.9 M 190.5 1165.9 L 245.9 1197.9 M 190.5 1197.9 L 245.9 1165.9 M 218.2 1201.7 L 212.1 1194.4 M 218.2 1201.7 L 224.4 1194.4 M 201.1 1191.8 L 204.3 1182.8 M 201.1 1191.8 L 210.5 1193.5 M 201.1 1172.0 L 210.5 1170.3 M 201.1 1172.0 L 204.3 1181.0 M 218.2 1162.1 L 224.4 1169.4 M 218.2 1162.1 L 212.1 1169.4 M 235.4 1172.0 L 232.1 1181.0 M 235.4 1172.0 L 226.0 1170.3 M 235.4 1191.8 L 226.0 1193.5 M 235.4 1191.8 L 232.1 1182.8" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 929.3 732.6 L 929.3 756.6 M 918.9 738.6 L 939.7 750.6 M 918.9 750.6 L 939.7 738.6" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 679.8 1125.5 L 679.8 1169.5 M 660.7 1136.5 L 698.8 1158.5 M 660.7 1158.5 L 698.8 1136.5 M 679.8 1161.1 L 675.5 1156.0 M 679.8 1161.1 L 684.0 1156.0 M 668.0 1154.3 L 670.2 1148.1 M 668.0 1154.3 L 674.5 1155.4 M 668.0 1140.6 L 674.5 1139.5 M 668.0 1140.6 L 670.2 1146.8 M 679.8 1133.8 L 684.0 1138.9 M 679.8 1133.8 L 675.5 1138.9 M 691.6 1140.6 L 689.3 1146.8 M 691.6 1140.6 L 685.1 1139.5 M 691.6 1154.3 L 685.1 1155.4 M 691.6 1154.3 L 689.3 1148.1" stroke="#A9C8E2" stroke-width="3.5"></path><path d="M 519.6 376.0 L 519.6 400.0 M 509.2 382.0 L 530.0 394.0 M 509.2 394.0 L 530.0 382.0" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 48.1 633.2 L 48.1 653.2 M 39.5 638.2 L 56.8 648.2 M 39.5 648.2 L 56.8 638.2" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 822.8 626.5 L 822.8 670.5 M 803.8 637.5 L 841.9 659.5 M 803.8 659.5 L 841.9 637.5 M 822.8 662.1 L 818.6 657.0 M 822.8 662.1 L 827.1 657.0 M 811.0 655.3 L 813.3 649.1 M 811.0 655.3 L 817.5 656.4 M 811.0 641.6 L 817.5 640.5 M 811.0 641.6 L 813.3 647.8 M 822.8 634.8 L 827.1 639.9 M 822.8 634.8 L 818.6 639.9 M 834.6 641.6 L 832.4 647.8 M 834.6 641.6 L 828.1 640.5 M 834.6 655.3 L 828.1 656.4 M 834.6 655.3 L 832.4 649.1" stroke="#A9C8E2" stroke-width="3.5"></path><path d="M 839.9 900.8 L 839.9 928.8 M 827.8 907.8 L 852.1 921.8 M 827.8 921.8 L 852.1 907.8" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 858.3 971.6 L 858.3 999.6 M 846.2 978.6 L 870.4 992.6 M 846.2 992.6 L 870.4 978.6" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 780.2 1169.7 L 780.2 1205.7 M 764.7 1178.7 L 795.8 1196.7 M 764.7 1196.7 L 795.8 1178.7 M 780.2 1198.9 L 776.8 1194.8 M 780.2 1198.9 L 783.7 1194.8 M 770.6 1193.3 L 772.4 1188.2 M 770.6 1193.3 L 775.9 1194.2 M 770.6 1182.2 L 775.9 1181.2 M 770.6 1182.2 L 772.4 1187.2 M 780.2 1176.6 L 783.7 1180.7 M 780.2 1176.6 L 776.8 1180.7 M 789.9 1182.2 L 788.1 1187.2 M 789.9 1182.2 L 784.6 1181.2 M 789.9 1193.3 L 784.6 1194.2 M 789.9 1193.3 L 788.1 1188.2" stroke="#A9C8E2" stroke-width="3.5"></path><path d="M 649.3 404.3 L 649.3 448.3 M 630.3 415.3 L 668.4 437.3 M 630.3 437.3 L 668.4 415.3 M 649.3 439.9 L 645.1 434.8 M 649.3 439.9 L 653.6 434.8 M 637.5 433.1 L 639.8 426.9 M 637.5 433.1 L 644.0 434.2 M 637.5 419.4 L 644.0 418.3 M 637.5 419.4 L 639.8 425.6 M 649.3 412.6 L 653.6 417.7 M 649.3 412.6 L 645.1 417.7 M 661.2 419.4 L 658.9 425.6 M 661.2 419.4 L 654.7 418.3 M 661.2 433.1 L 654.7 434.2 M 661.2 433.1 L 658.9 426.9" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 1013.2 436.3 L 1013.2 464.3 M 1001.1 443.3 L 1025.3 457.3 M 1001.1 457.3 L 1025.3 443.3" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 371.2 581.5 L 371.2 597.5 M 364.3 585.5 L 378.2 593.5 M 364.3 593.5 L 378.2 585.5" stroke="#A9C8E2" stroke-width="2.5"></path><path d="M 840.7 386.4 L 840.7 438.4 M 818.2 399.4 L 863.2 425.4 M 818.2 425.4 L 863.2 399.4 M 840.7 428.5 L 835.7 422.5 M 840.7 428.5 L 845.7 422.5 M 826.7 420.4 L 829.4 413.1 M 826.7 420.4 L 834.4 421.8 M 826.7 404.3 L 834.4 403.0 M 826.7 404.3 L 829.4 411.6 M 840.7 396.3 L 845.7 402.2 M 840.7 396.3 L 835.7 402.2 M 854.7 404.3 L 852.0 411.6 M 854.7 404.3 L 847.0 403.0 M 854.7 420.4 L 847.0 421.8 M 854.7 420.4 L 852.0 413.1" stroke="#FFFFFF" stroke-width="3.5"></path><path d="M 501.7 887.2 L 501.7 907.2 M 493.0 892.2 L 510.3 902.2 M 493.0 902.2 L 510.3 892.2" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 172.0 963.3 L 172.0 1027.3 M 144.3 979.3 L 199.7 1011.3 M 144.3 1011.3 L 199.7 979.3 M 172.0 1015.1 L 165.9 1007.8 M 172.0 1015.1 L 178.2 1007.8 M 154.8 1005.2 L 158.1 996.2 M 154.8 1005.2 L 164.3 1006.9 M 154.8 985.4 L 164.3 983.7 M 154.8 985.4 L 158.1 994.4 M 172.0 975.4 L 178.2 982.8 M 172.0 975.4 L 165.9 982.8 M 189.2 985.4 L 185.9 994.4 M 189.2 985.4 L 179.7 983.7 M 189.2 1005.2 L 179.7 1006.9 M 189.2 1005.2 L 185.9 996.2" stroke="#A9C8E2" stroke-width="3.5"></path><path d="M 590.6 166.6 L 590.6 182.6 M 583.7 170.6 L 597.5 178.6 M 583.7 178.6 L 597.5 170.6" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 126.9 892.4 L 126.9 916.4 M 116.5 898.4 L 137.3 910.4 M 116.5 910.4 L 137.3 898.4" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M 270.2 694.0 L 270.2 730.0 M 254.6 703.0 L 285.7 721.0 M 254.6 721.0 L 285.7 703.0 M 270.2 723.2 L 266.7 719.0 M 270.2 723.2 L 273.6 719.0 M 260.5 717.6 L 262.3 712.5 M 260.5 717.6 L 265.8 718.5 M 260.5 706.4 L 265.8 705.5 M 260.5 706.4 L 262.3 711.5 M 270.2 700.8 L 273.6 705.0 M 270.2 700.8 L 266.7 705.0 M 279.8 706.4 L 278.0 711.5 M 279.8 706.4 L 274.5 705.5 M 279.8 717.6 L 274.5 718.5 M 279.8 717.6 L 278.0 712.5" stroke="#A9C8E2" stroke-width="3.5"></path></g></svg>
+
+<header class="head">
+<div class="logo"><img src="vesc_logo.png" alt="VESC logó"></div>
+<div>
+<h1 class="au"><span class="a">Adventi</span><span class="b">kihívás</span></h1>
+<p class="sub">24 nap – 1 nap: 2 feladat – Te választasz!!!</p>
+</div>
+</header>
+
+<section class="card" id="card" aria-live="polite">
+<div class="card-top">
+<p class="card-date au" id="cDate">December 1.</p>
+<p class="tag au" id="cTag">1. ablak nyitva</p>
+</div>
+<div class="tasks">
+<div class="task">
+<svg role="img" aria-label="Futó" viewBox="0 0 48 48" width="40" height="40"><circle cx="31" cy="7" r="4.5" fill="#C8323C"/><path d="M 28 14 L 22 28 M 22 28 L 30 33 L 27 44 M 22 28 L 15 35 L 6 34 M 27 16 L 35 21 L 41 17 M 27 16 L 19 17 L 14 23" fill="none" stroke="#C8323C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><p class="lbl au" style="color:#C8323C">Száraz</p><p class="txt" id="cDry"></p></div>
+</div>
+<div class="vagy au">VAGY</div>
+<div class="task">
+<svg role="img" aria-label="Úszó" viewBox="0 0 48 48" width="40" height="40"><circle cx="34" cy="14" r="5" fill="#2E6A9C"/><path d="M 6 26 L 22 21 L 36 26" fill="none" stroke="#2E6A9C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 4 35 Q 10 30 16 35 T 28 35 T 40 35 T 46 33 M 4 43 Q 10 38 16 43 T 28 43 T 40 43" fill="none" stroke="#7BB8E8" stroke-width="3.5" stroke-linecap="round"/></svg>
+<div><p class="lbl au" style="color:#2E6A9C">Medencés</p><p class="txt" id="cPool"></p></div>
+</div>
+</div>
+<div class="soon">
+<div><p class="au" style="font-size:50px;color:#fff;text-transform:uppercase;transform:skewX(-10deg);text-shadow:4px 4px 0 #C8323C">Hamarosan…</p>
+<p style="margin-top:8px;font-size:22px;font-weight:600;color:#E3EEF7">Valami készül a fa alatt. Te is velünk tartasz?</p></div>
+<p class="au" style="background:#fff;color:#C8323C;border-radius:10px;padding:10px 16px;font-size:24px;transform:rotate(-6deg)">DEC. 1.</p>
+</div>
+</section>
+
+<svg aria-hidden="true" viewBox="0 0 1080 860" width="1080" height="860" class="tree">
+<ellipse cx="540" cy="852" rx="440" ry="24" fill="#FFFFFF"></ellipse>
+<rect x="505" y="738" width="70" height="62" fill="#8B5A3C"></rect>
+<polygon points="540,340 1040,740 40,740" fill="#2E7A55"></polygon>
+<polygon points="540,220 980,560 100,560" fill="#33885E"></polygon>
+<polygon points="540,80 840,380 240,380" fill="#3A9567"></polygon>
+<path d="M 250 380 Q 540 450 830 380 M 112 560 Q 540 650 968 560" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"></path>
+</svg>
+
+<div id="gifts"></div>
+
+<button class="star" id="star" type="button" aria-label="24. nap – szenteste">
+<svg aria-hidden="true" viewBox="0 0 100 100" width="152" height="152"><polygon points="50,4 62,36 96,38 69,58 79,92 50,72 21,92 31,58 4,38 38,36" fill="#C8323C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/></svg>
+<span class="au">24</span>
+</button>
+
+<footer class="foot">
+<p class="f1 au" id="f1">Holnap nyílik a 2. ablak!</p>
+<p class="f2" id="f2">Válassz egyet, csináld meg, és oszd meg velünk · VESC triatlon</p>
+</footer>
+<div class="toast" id="toast"></div>
+</div>
+</div>
+<section id="mob" aria-live="polite">
+<p class="m-date au" id="mDate"></p>
+<div class="m-row"><p class="m-lbl au" style="color:#C8323C">Száraz</p><p class="m-txt" id="mDry"></p></div>
+<div class="m-or au">VAGY</div>
+<div class="m-row"><p class="m-lbl au" style="color:#2E6A9C">Medencés</p><p class="m-txt" id="mPool"></p></div>
+<p class="m-hint">Koppints egy már kinyitott dobozra a korábbi feladatokért!</p>
+</section>
+<script>
+/* ===== FELADATOK – itt szerkeszthető! =====
+   dry/pool: a fenti kártyán megjelenő teljes szöveg
+   d/p: rövid változat a kinyitott dobozba (max. kb. 14 karakter) */
+const TASKS = {
+ 1:{dry:"20 perc könnyű futás", pool:"4×100 m különböző úszásnemben", d:"20' futás", p:"4×100 m vegyes"},
+ 2:{dry:"3×20 guggolás", pool:"10×50 m, 20 mp pihenővel", d:"3×20 guggolás", p:"10×50 m"},
+ 3:{dry:"3×45 mp plank", pool:"4×100 m bójával", d:"3×45\" plank", p:"4×100 bója"},
+ 4:{dry:"30 perc könnyű görgőzés", pool:"8×25 m lábazás", d:"30' görgő", p:"8×25 lábazás"},
+ 5:{dry:"15 perc nyújtás + hengerezés", pool:"600 m technika (catch-up, egykaros)", d:"15' nyújtás", p:"600 m technika"},
+ 6:{dry:"Mikulás-futás: 6 km", pool:"6×100 m „Mikulás-hatos”", d:"6 km futás", p:"6×100 m"},
+ 7:{dry:"50 fekvőtámasz szériákban", pool:"1200 m folyamatos úszás", d:"50 fekvőtám.", p:"1200 m"},
+ 8:{dry:"30 perc séta + 10 perc core", pool:"5×200 m, 30 mp pihenővel", d:"séta + core", p:"5×200 m"},
+ 9:{dry:"15 perc core edzés", pool:"10×25 m sprint", d:"15' core", p:"10×25 sprint"},
+ 10:{dry:"40 perc trainer, 4×3 perc tempó", pool:"3×300 m egyenletesen", d:"40' trainer", p:"3×300 m"},
+ 11:{dry:"100 kitörés összesen", pool:"4×50 m lábazás + 4×50 m bója", d:"100 kitörés", p:"lábazás + bója"},
+ 12:{dry:"45 perc regeneráló séta", pool:"800 m laza, választott úszásnem", d:"45' séta", p:"800 m laza"},
+ 13:{dry:"5 km futás, az utolsó km gyorsan", pool:"Létra: 400-300-200-100 m", d:"5 km futás", p:"létra 1000 m"},
+ 14:{dry:"3×1 perc falülés", pool:"12×50 m, minden 3. gyors", d:"3×1' falülés", p:"12×50 m"},
+ 15:{dry:"20 perc mobilitás", pool:"1500 m folyamatos úszás", d:"20' mobilitás", p:"1500 m"},
+ 16:{dry:"60 perc alap bringa (Z2)", pool:"8×100 m, 15 mp pihenővel", d:"60' bringa", p:"8×100 m"},
+ 17:{dry:"100 hasizom, variációkkal", pool:"6×50 m hát + 6×50 m gyors", d:"100 hasizom", p:"hát + gyors"},
+ 18:{dry:"8×20 mp lépcsőfutás", pool:"10×100 m lazán", d:"lépcsőfutás", p:"10×100 m"},
+ 19:{dry:"30 perc könnyű futás", pool:"2×500 m, 1 perc pihenővel", d:"30' futás", p:"2×500 m"},
+ 20:{dry:"Pihenőnap: aludj 8 órát!", pool:"Pihenő: legfeljebb 15 perc laza úszás", d:"pihenőnap", p:"15' laza"},
+ 21:{dry:"Napforduló: 21 perc futás", pool:"21×50 m (1050 m)", d:"21' futás", p:"21×50 m"},
+ 22:{dry:"3×10 egylábas guggolás lábanként", pool:"3×400 m bójával", d:"1 lábas gugg.", p:"3×400 bója"},
+ 23:{dry:"45 perc trainer, alapzónában", pool:"2000 m vagy 45 perc úszás", d:"45' trainer", p:"2000 m"},
+ 24:{dry:"Karácsonyi kocogás 24 percig", pool:"24×25 m, vidáman", d:"24' kocogás", p:"24×25 m"}
+};
+const YEAR = 2026;
+
+/* ===== Elrendezés (ne módosítsd, ha nem muszáj) ===== */
+const ORDER = [5,12,7,6,22,20,3,9,2,1,19,18,10,15,13,16,14,8,23,21];
+const UNDER = [[17,300,1090,130,106,"R","W",0],[11,600,1100,120,96,"B","R",0],[4,740,1114,104,82,"L","R",0]];
+const ROWS = [[570,[-58,58]],[680,[-116,0,116]],[790,[-174,-58,58,174]],[900,[-232,-116,0,116,232]],[1010,[-290,-174,-58,58,174,290]]];
+const SPEC = {1:["B","W",2],2:["R","W",-3],3:["W","B",2],4:["B","R",-2],5:["L","R",4],6:["R","B",-4],7:["L","B",1],8:["W","R",-1],9:["R","W",3],10:["B","W",2],11:["W","R",-3],12:["R","W",1],13:["L","R",-2],14:["B","R",4],15:["R","W",-2],16:["L","B",3],17:["B","W",-4],18:["W","B",2],19:["R","B",-1],20:["L","R",3]};
+const C = {R:"#C8323C",B:"#2E6A9C",W:"#FFFFFF",L:"#A9C8E2"};
+const HU_MONTH = "December";
+
+/* Mai nap Budapest szerint; teszteléshez: index.html?nap=5 */
+function todayIndex(){
+  const q = new URLSearchParams(location.search).get("nap");
+  if (q !== null && !isNaN(+q)) return Math.max(0, Math.min(24, +q));
+  const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Budapest",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());
+  const v = t => +parts.find(p=>p.type===t).value;
+  const y=v("year"), m=v("month"), d=v("day");
+  if (y < YEAR || (y===YEAR && m < 12)) return 0;
+  if (y > YEAR) return 24;
+  return Math.min(d, 24);
+}
+
+const TODAY = todayIndex();
+let selected = TODAY;
+const giftEls = {};
+
+function giftHTML(n, w, h, bgKey, ribKey){
+  const bg=C[bgKey], rib=C[ribKey], num = ribKey==="W" ? bg : rib;
+  const t = TASKS[n];
+  return `<span class="inner">
+    <span class="face front" style="background:${bg}">
+      <span class="rv" style="background:${rib}"></span><span class="rh" style="background:${rib}"></span>
+      <span class="bow" style="border-color:${rib}"></span>
+      <span class="pill au" style="color:${num}">${n}</span>
+    </span>
+    <span class="face back">
+      <span class="b-n au">${n}. ✓</span>
+      <span class="b-t">${t.d}</span>
+      <span class="b-t p">${t.p}</span>
+    </span>
+  </span>`;
+}
+
+function build(){
+  const box = document.getElementById("gifts");
+  let slot = 0, html = "";
+  const items = [];
+  ROWS.forEach(([y,xs]) => xs.forEach(dx => { slot++; const sp=SPEC[slot]; items.push([ORDER[slot-1], 540+dx-50, y-45, 100, 90, sp[0], sp[1], sp[2], false]); }));
+  UNDER.forEach(u => items.push([...u, true]));
+  items.forEach(([n,x,y,w,h,bg,rib,rot,big]) => {
+    html += `<button type="button" class="gift${big?" big":""}" data-n="${n}" aria-label="${n}. nap" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)">${giftHTML(n,w,h,bg,rib)}</button>`;
+  });
+  box.innerHTML = html;
+  box.querySelectorAll(".gift").forEach(el => { giftEls[+el.dataset.n] = el; el.addEventListener("click", () => onGift(+el.dataset.n)); });
+  document.getElementById("star").addEventListener("click", () => onGift(24));
+}
+
+function setCard(n, anim){
+  const card = document.getElementById("card");
+  const mD=document.getElementById("mDate"), mDr=document.getElementById("mDry"), mP=document.getElementById("mPool");
+  if (n === 0){ card.classList.add("is-soon"); mD.textContent="Hamarosan… december 1-jén indul!"; mDr.textContent="?"; mP.textContent="?"; return; }
+  mD.textContent = `December ${n}.` + (n===TODAY ? " – mai feladat" : "");
+  mDr.textContent = TASKS[n].dry; mP.textContent = TASKS[n].pool;
+  card.classList.remove("is-soon");
+  const t = TASKS[n];
+  document.getElementById("cDate").textContent = `${HU_MONTH} ${n}.`;
+  document.getElementById("cTag").textContent = n===TODAY ? `${n}. ablak – mai feladat` : `${n}. ablak`;
+  const dry = document.getElementById("cDry"), pool = document.getElementById("cPool");
+  dry.textContent = t.dry; pool.textContent = t.pool;
+  dry.classList.toggle("long", t.dry.length > 24); pool.classList.toggle("long", t.pool.length > 24);
+  Object.values(giftEls).forEach(g => g.classList.remove("sel"));
+  if (giftEls[n] && n!==TODAY) giftEls[n].classList.add("sel");
+  if (anim){ card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap"); }
+}
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove("show"), 1800);
+}
+
+function onGift(n){
+  if (n > TODAY){
+    const el = n===24 ? document.getElementById("star") : giftEls[n];
+    el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+    toast(`Még zárva! Nyílik: december ${n}.`);
+    return;
+  }
+  selected = n; setCard(n, true);
+}
+
+function footer(){
+  const f1=document.getElementById("f1"), f2=document.getElementById("f2");
+  if (TODAY===0){ f1.textContent="December 1-jén nyílik az első ajándék!"; f2.textContent="Kövess minket, hogy le ne maradj · VESC triatlon"; }
+  else if (TODAY>=24){ f1.textContent="Boldog karácsonyt kíván a VESC!"; f2.textContent="Köszönjük, hogy velünk mozogtál 24 napon át!"; }
+  else { f1.textContent=`Holnap nyílik a ${TODAY+1}. ablak!`; f2.textContent="Válassz egyet, csináld meg, és oszd meg velünk · VESC triatlon"; }
+}
+
+function openUp(){
+  for (let n=1; n<TODAY && n<24; n++){ const g=giftEls[n]; if (g){ g.querySelector(".inner").style.transition="none"; g.classList.add("open"); } }
+  if (TODAY>=1 && TODAY<24){
+    const g = giftEls[TODAY]; g.classList.add("today");
+    setTimeout(()=>{ g.classList.add("open"); setTimeout(()=>g.classList.add("done"),1300); }, 700);
+  }
+  if (TODAY>=24){ setTimeout(()=>document.getElementById("star").classList.add("open"), 700); }
+  requestAnimationFrame(()=>Object.values(giftEls).forEach(g=>g.querySelector(".inner").style.transition=""));
+}
+
+function fit(){
+  const W = window.innerWidth, H = window.innerHeight;
+  const scale = W < 700 ? W/1080 : Math.min(W/1080, H/1350);
+  document.getElementById("stage").style.transform = `scale(${scale})`;
+  const w = document.getElementById("wrap"); w.style.width = 1080*scale+"px"; w.style.height = 1350*scale+"px";
+}
+
+build(); footer(); setCard(TODAY,false); openUp(); fit();
+window.addEventListener("resize", fit);
+</script>
+</body>
+</html>
